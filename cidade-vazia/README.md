@@ -51,7 +51,7 @@ Abra `http://127.0.0.1:8002/` no navegador do aparelho.
 
 ## Jogar online (GitHub Pages)
 
-▶️ https://ailoverdevq.github.io/cidade-vazia/
+▶️ https://ailoverdevq.github.io/infinitus-Game/cidade-vazia/
 
 ## Como executar localmente
 
