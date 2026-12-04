@@ -18,7 +18,7 @@ hold('bf',()=>FH=1,()=>FH=0);hold('bf2',()=>FH=1,()=>FH=0);hold('br',reload);hol
 hold('bj',()=>tryJump());hold('bk',()=>tryKick());hold('bl',()=>trySlide());
 document.addEventListener('contextmenu',e=>e.preventDefault());
 
-function pauseGame(){if(S!=='play'||shopOpen)return;window.pauseAudio();S='paused';FH=0;jx=jy=0;st=lk=null;keyClear();$('stick').style.display='none';$('pauseMenu').style.display='flex';$('pauseBtn').textContent='▶';}
+function pauseGame(){if(S!=='play'||shopOpen)return;window.pauseAudio();S='paused';FH=0;jx=jy=0;st=lk=null;keyClear();$('stick').style.display='none';$('bl').style.display='none';$('pauseMenu').style.display='flex';$('pauseBtn').textContent='▶';}
 function resumeGame(){if(S!=='paused')return;window.resumeAudio();S='play';$('pauseMenu').style.display='none';$('pauseBtn').textContent='Ⅱ';}
 function togglePause(){if(S==='play')pauseGame();else if(S==='paused')resumeGame();}
 function keyClear(){for(const k in key)key[k]=0;}

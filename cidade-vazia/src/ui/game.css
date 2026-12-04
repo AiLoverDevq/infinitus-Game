@@ -83,8 +83,9 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:syste
 @media(max-width:560px){.shop-header{align-items:flex-start}.shop-wallet{min-width:100px;padding:8px}.shop-wallet strong{font-size:20px}.shop-section>header{display:block}.shop-section>header p{margin-top:3px}.shop-grid{gap:6px}.shop-item{padding:10px}.shop-item-name{font-size:12px}.shop-footer{align-items:flex-start;flex-direction:column}#sc{width:100%}}
 
 /* parkour (mobile) */
-.btn.pk{width:70px;height:70px;font-size:11px;background:#0009}
+.btn.pk{width:70px;height:70px;font-size:11px;background:#0009;z-index:6;pointer-events:auto}
 #bj{right:148px;bottom:118px;border-color:#9fd0ff;color:#cfe8ff}
 #bk{left:24px;bottom:150px;border-color:#ffb35c;color:#ffd9a8}
-#bl{left:108px;bottom:24px;border-color:#a8ff9f;color:#d2ffcc}
+/* rasteira: acima do PULAR, no alcance do polegar direito; escondida até correr */
+#bl{right:148px;bottom:202px;left:auto;border-color:#a8ff9f;color:#d2ffcc;display:none}
 .btn.pk:active{background:#fff3}
