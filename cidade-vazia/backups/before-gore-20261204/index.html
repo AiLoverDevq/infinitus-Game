@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>CIDADE VAZIA</title>
+<link rel="stylesheet" href="src/ui/game.css"><link rel="stylesheet" href="src/ui/upper-world.css">
+</head><body>
+<canvas id="c"></canvas><div id="zone"></div><div id="xh"></div><button id="devToggle">DEV</button><button id="buildToggle">BUILD</button>
+<div id="stick"><div id="knob"></div></div>
+<div class="hud" id="hp"><i></i></div><div class="hud" id="info"></div><div class="hud" id="money"></div><div class="hud" id="wep"></div>
+<div id="banner"></div>
+<button id="pauseBtn" aria-label="Pausar jogo">Ⅱ</button>
+<div id="pauseMenu"><div class="pausePanel"><h1>PAUSADO</h1><p>O jogo está pausado.</p><button id="resumeBtn">CONTINUAR</button></div></div>
+<div id="cutscene"><div class="cinema-top"></div><div class="cinema-bottom"></div><div class="cutscene-copy"><div id="cutsceneSpeaker"></div><p id="cutsceneText"></p><span>▼</span></div></div>
+<button class="btn" id="bf">ATIRAR</button><button class="btn" id="bf2">FOGO</button>
+<button class="btn" id="br">RECARR.</button><button class="btn" id="bs">TROCAR</button><button class="btn" id="be">FALAR COM O VENDEDOR</button><button class="btn" id="portalBtn">ENTRAR NO PORTAL</button>
+<div id="shop"><div class="shop-shell"><header class="shop-header"><div><h2>OFICINA ESPAÇO VAZIO</h2><p>Inspecione, compare e prepare seu equipamento.</p></div><div class="shop-wallet"><span>CRÉDITO DISPONÍVEL</span><strong id="sm">$0</strong></div></header><div class="shop-layout"><aside class="weapon-catalog"><h3>ARSENAL</h3><p>Ordenado do mais barato ao mais caro</p><div id="weaponList"></div></aside><section class="weapon-inspector"><div class="preview-heading"><span>VISTA DE INSPEÇÃO</span><span>MODELO 3D</span></div><div class="weapon-preview-frame"><canvas id="weaponPreview" width="480" height="300"></canvas></div><h3 id="weaponTitle">SHOTGUN</h3><p id="weaponDescription"></p><div class="weapon-stats"><div><span>DANO BASE</span><strong id="weaponDamage">0</strong></div><div><span>DISPAROS</span><strong id="weaponRate">0</strong></div><div><span>CAPACIDADE</span><strong id="weaponCapacity">0</strong></div></div><div class="weapon-actions"><strong id="weaponPrice">$0</strong><button id="weaponEquip">EQUIPAR</button><button id="weaponBuy">COMPRAR</button></div></section></div><div class="workshop-lower"><section><h3>MELHORIAS DA BANCADA</h3><div id="upgradeList"></div></section><section><h3>SUPRIMENTOS</h3><div id="supplyList"></div></section></div><footer class="shop-footer"><span>O PORTAL CONTINUA ABERTO. PREPARE-SE ANTES DE DESCER.</span><button id="sc">SAIR DA OFICINA</button></footer></div></div><div id="npcTalk"><div class="npc-panel"><span class="npc-kicker">PONTO DE APOIO · DIÁLOGO</span><h2 id="npcName">O COMERCIANTE</h2><p id="npcLine"></p><div class="npc-actions"><button id="npcContinue">CONTINUAR</button><button id="npcShop">VER ARMAS E BANCADA</button><button id="npcClose">DEPOIS</button></div></div></div>
+<div id="menu"><h1>CIDADE VAZIA</h1><p>Uma cidade inteira. Uma shotgun. Monstros saindo de todo lugar.<br>Tudo que você atira pode se despedaçar. Sobreviva a três ondas na dungeon, volte à superfície, equipe-se na loja e use o portal roxo para descer novamente.</p>
+<p style="font-size:13px">Esquerda: mover · Direita: mirar · ATIRAR segura para continuar atirando<br>PC: WASD, mouse, R recarregar, Q trocar, 1-4 armas, E interagir</p><button id="go">JOGAR</button></div>
+<div id="rot">Gire o celular<br>para o modo paisagem ↻</div>
+<div id="errorBox" style="display:none;position:fixed;z-index:99;inset:8px;background:#160d0d;color:#fff;border:2px solid #e44;border-radius:12px;padding:16px;overflow:auto;font:14px system-ui;touch-action:pan-y">
+<h2 style="color:#ff7777;margin:0 0 8px">ERRO DO JOGO</h2><p>Copie esta mensagem e envie aqui.</p><pre id="errorText" style="white-space:pre-wrap;overflow-wrap:anywhere;background:#080808;padding:10px;border-radius:8px;user-select:text;-webkit-user-select:text"></pre>
+<button id="copyError" style="padding:13px;margin:4px;background:#f5d66e;border:0;border-radius:8px;font-weight:bold">COPIAR ERRO</button>
+<button onclick="document.getElementById('errorBox').style.display='none'" style="padding:13px;margin:4px;background:#555;color:white;border:0;border-radius:8px">FECHAR</button></div>
+
+<script defer src="src/core/error-handler.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script defer src="src/core/runtime.js"></script>
+<script defer src="src/weapons/weapons.js"></script>
+<script defer src="src/config/game-data.js"></script>
+<script defer src="src/world/city.js"></script>
+<script defer src="src/entities/props.js"></script>
+<script defer src="src/systems/effects.js"></script>
+<script defer src="src/entities/monsters.js"></script>
+<script defer src="src/entities/vendor.js"></script>
+<script defer src="src/core/gameplay.js"></script>
+<script defer src="src/systems/combat.js"></script>
+<script defer src="src/systems/destruction.js"></script>
+<script defer src="src/core/update.js"></script>
+<script defer src="src/ui/shop.js"></script>
+<script defer src="src/input/controls.js"></script>
+<script defer src="src/core/main-loop.js"></script>
+<script defer src="src/dev/test-tools.js"></script>
+</body></html>

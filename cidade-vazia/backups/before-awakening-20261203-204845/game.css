@@ -1,0 +1,43 @@
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:system-ui,sans-serif;color:#fff;touch-action:none}
+#c{position:fixed;inset:0;width:100%;height:100%}#zone{position:fixed;inset:0}
+.hud{position:fixed;pointer-events:none;font-weight:800;text-shadow:0 2px 0 #000,0 0 8px #000}
+#hp{left:16px;top:14px;width:150px;height:14px;background:#0008;border:2px solid #fff6;border-radius:8px;overflow:hidden}
+#hp i{display:block;height:100%;background:linear-gradient(#f55,#a11);width:100%}
+#info{left:0;right:0;top:12px;text-align:center;font-size:15px;letter-spacing:2px}
+#money{right:16px;top:10px;font-size:24px;color:#fd4}
+#wep{left:16px;bottom:14px;font-size:15px;line-height:1.3}#wep b{font-size:26px;color:#fd4}
+#xh{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px #000;pointer-events:none;opacity:.8}
+#xh.hit{background:#f33;width:14px;height:14px;margin:-7px;opacity:1}
+#banner{position:fixed;left:0;right:0;top:24%;text-align:center;font-size:clamp(28px,7vw,54px);font-weight:900;letter-spacing:4px;pointer-events:none;opacity:0;text-shadow:0 0 20px #f40,0 4px 0 #000}
+#banner.on{animation:bn 2.4s ease-out}
+@keyframes bn{0%{opacity:0;transform:scale(1.6)}12%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+.pop{position:fixed;left:50%;top:42%;pointer-events:none;font-weight:900;font-size:22px;color:#fd4;text-shadow:0 2px 0 #000;animation:pp .9s ease-out forwards}
+@keyframes pp{to{transform:translateY(-70px);opacity:0}}
+.btn{position:fixed;border:3px solid #fff7;background:#0007;color:#fff;font-weight:800;border-radius:50%;touch-action:none;font-size:13px}
+#bf{right:24px;bottom:22px;width:104px;height:104px;background:#c22a;font-size:16px}
+#bf2{left:22px;bottom:46%;width:78px;height:78px;background:#c224}
+#br{right:140px;bottom:30px;width:66px;height:66px}#bs{right:34px;bottom:140px;width:66px;height:66px}
+#be{left:50%;transform:translateX(-50%);bottom:22%;border-radius:14px;padding:14px 24px;font-size:18px;background:#fd4;color:#000;display:none}
+#stick{position:fixed;width:110px;height:110px;border:3px solid #fff5;border-radius:50%;display:none;pointer-events:none}
+#knob{position:absolute;left:25px;top:25px;width:60px;height:60px;border-radius:50%;background:#fff6}
+#shop,#menu{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:5}
+.panel{width:min(94vw,820px);max-height:92vh;overflow:auto;touch-action:pan-y;background:#17140c;border:2px solid #d8c978;border-radius:14px;padding:14px}
+.panel h2{margin:0 0 4px;color:#d8c978;letter-spacing:3px}
+#items{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.it{display:flex;flex-direction:column;gap:2px;text-align:left;background:#2a2412;color:#fff;border:1px solid #d8c97888;border-radius:10px;padding:10px;font-size:14px}
+.it small{opacity:.7;font-size:11px}.it span{color:#fd4;font-weight:800}.it.off{opacity:.4}
+.row{display:flex;gap:8px}.row button,#menu button{flex:1;padding:14px;font-size:17px;font-weight:800;border:0;border-radius:10px;background:#d8c978;color:#000}
+#menu{display:flex;flex-direction:column;text-align:center;gap:14px;background:#000}
+#menu h1{font-size:clamp(34px,9vw,70px);margin:0;letter-spacing:8px;color:#d8c978}
+#menu p{max-width:560px;opacity:.8;margin:0 20px}#menu button{flex:none;padding:16px 50px}
+#rot{position:fixed;inset:0;background:#000;z-index:9;display:none;align-items:center;justify-content:center;font-size:22px;text-align:center}
+@media(orientation:portrait){#rot{display:flex}}
+
+/* pausa */
+#pauseBtn{position:fixed;z-index:3;top:14px;right:14px;width:44px;height:40px;border:1px solid #fff8;border-radius:7px;background:#171717d9;color:#fff;font-size:21px;font-weight:900;display:none;touch-action:manipulation}
+#pauseMenu{position:fixed;inset:0;z-index:8;display:none;align-items:center;justify-content:center;background:#000d;text-align:center}
+.pausePanel{width:min(88vw,420px);padding:28px 20px;background:#17140c;border:2px solid #d8c978;border-radius:12px}
+.pausePanel h1{margin:0 0 8px;color:#d8c978;letter-spacing:5px;font-size:clamp(30px,8vw,48px)}
+.pausePanel p{opacity:.75;margin:0 0 22px}
+.pausePanel button{width:100%;padding:15px;border:0;border-radius:8px;background:#d8c978;color:#000;font-size:17px;font-weight:900}
