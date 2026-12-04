@@ -87,7 +87,7 @@ function updateParkour(dt,mx,my){
  else if(P.slideT<=0)P.mom=Math.max(0,P.mom-dt*(grounded?2.2:.35));
  const sprint=(sprintIn||P.mom>.45)&&mlNow>.15?1:0;
  /* botão RASTEIRA (mobile): só aparece correndo */
- if(typeof document!=='undefined'){const bl=document.getElementById('bl');if(bl){const show=(sprint||P.mom>.3||P.slideT>0)&&S==='play'&&!shopOpen?'block':'none';if(bl.style.display!==show)bl.style.display=show}}
+ if(typeof document!=='undefined'){const bl=document.getElementById('bl');if(bl){const show=(sprint||P.mom>.3||P.slideT>0)&&S==='play'&&!shopOpen?'flex':'none';if(bl.style.display!==show)bl.style.display=show}}
  /* ---- velocidade ---- */
  let speed=5.4*(1+.07*UP.spd);
  if(sprint)speed*=1.42+.42*P.mom;
