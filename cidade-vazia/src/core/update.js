@@ -5,7 +5,8 @@ if(P.rl>0){P.rl-=dt;if(P.rl<=0){const n=Math.min(w.mag-w.m,w.r);w.m+=n;w.r-=n;hu
 P.pv+=(-P.rp*60-P.pv*9)*dt;P.rp+=P.pv*dt;P.rp=clamp(P.rp,-.2,.55);
 const ex=Math.exp;P.shake*=ex(-9*dt);P.fov*=ex(-8*dt);P.wk*=ex(-9*dt);P.flash=Math.max(0,P.flash-dt*14);P.hurt*=ex(-3*dt);P.blood*=ex(-1.2*dt);P.hm-=dt;P.beam*=ex(-12*dt);P.sw=Math.max(0,P.sw-dt*4);P.sk*=ex(-12*dt);
 let mx=0,my=0;if(!shopOpen&&S!='dead'){mx=jx+(key.KeyD?1:0)-(key.KeyA?1:0);my=-jy+(key.KeyW?1:0)-(key.KeyS?1:0);if(key.ArrowLeft)P.a-=2.5*dt;if(key.ArrowRight)P.a+=2.5*dt}
-const ml=Math.min(1,Math.hypot(mx,my));if(ml>1){mx/=ml;my/=ml}const sprint=!!st&&jy<-.92&&Math.abs(jx)<.32;P.run=lerp(P.run||0,sprint?1:0,Math.min(1,dt*8));const sp=5.4*(1+.35*P.run)*(1+.07*UP.spd),c=Math.cos(P.a),s=Math.sin(P.a);
+let ml=Math.min(1,Math.hypot(mx,my));if(ml>1){mx/=ml;my/=ml}
+const pk=updateParkour(dt,mx,my);mx=pk.mx;my=pk.my;ml=mlNow;const sprint=pk.sprint;P.run=lerp(P.run||0,sprint?1:0,Math.min(1,dt*8));const sp=pk.speed,c=Math.cos(P.a),s=Math.sin(P.a);
 mv(P,((c*my-s*mx)*sp+P.kx)*dt,((s*my+c*mx)*sp+P.ky)*dt,.35);P.kx*=ex(-7*dt);P.ky*=ex(-7*dt);
 P.gy=lerp(P.gy,gY(P.x,P.y),Math.min(1,dt*14));
 /* balanço de câmera */
@@ -56,15 +57,15 @@ if(beamM)beamM.visible=P.beam>.05;
 const A=P.ba,ph=P.bp,dead=S=='dead';
 const swayX=Math.sin(ph)*.052*A+Math.sin(T*1.1)*.003;
 const swayY=Math.abs(Math.cos(ph))*.042*A+Math.sin(ph*2)*.018*A+Math.sin(T*1.85)*.006+P.sk;
-const eye=dead?.48:(EYE-.28*P.run+Math.sin(T*1.85)*.008);
+const eye=dead?.48:(EYE-.28*P.run-.62*(P.crouch||0)+Math.sin(T*1.85)*.008);
 const waking=P.wake>0;if(waking)P.wake=Math.max(0,P.wake-dt);
 P.ey=lerp(P.ey||EYE,eye,Math.min(1,dt*(dead?3:waking?1.4:20)));
 P.tilt=lerp(P.tilt||0,(-mx*.024*ml)-(P.ly||0)*.22,Math.min(1,dt*10));
-cam.position.set(P.x-s*swayX+(rnd()-.5)*P.shake*.045,P.gy+P.ey+swayY+(rnd()-.5)*P.shake*.045,P.y+c*swayX);
+cam.position.set(P.x-s*swayX+(rnd()-.5)*P.shake*.045,P.gy+(P.pz||0)+P.ey+swayY+(rnd()-.5)*P.shake*.045,P.y+c*swayX);
 cam.rotation.y=-P.a-PI/2+Math.sin(ph)*.014*A;
-cam.rotation.x=lookP+P.rp+Math.sin(ph*2)*.012*A+Math.sin(T*1.4)*.0035+(P.sk*.25)-P.run*.025;
-cam.rotation.z=(rnd()-.5)*P.shake*.055+Math.sin(ph)*.022*A+P.tilt+Math.sin(T*.95)*.003+(dead?.92:0);
-cam.fov=70+P.fov*12+P.run*4.5;cam.updateProjectionMatrix();vC.fov=52+P.fov*2+P.run*1.5;vC.updateProjectionMatrix();PL.intensity=.8+P.flash*3;
+cam.rotation.x=lookP+P.rp+Math.sin(ph*2)*.012*A+Math.sin(T*1.4)*.0035+(P.sk*.25)-P.run*.025-((P.kickT||0)>0?Math.sin((.22-P.kickT)/.22*PI)*.13:0)+(P.wallT||0)*.1;
+cam.rotation.z=(rnd()-.5)*P.shake*.055+Math.sin(ph)*.022*A+P.tilt+Math.sin(T*.95)*.003+(dead?.92:0)+(P.crouch||0)*.1;
+cam.fov=70+P.fov*12+P.run*4.5+(P.mom||0)*5+(P.slideT>0?6:0);cam.updateProjectionMatrix();vC.fov=52+P.fov*2+P.run*1.5;vC.updateProjectionMatrix();PL.intensity=.8+P.flash*3;
 sky.position.copy(cam.position);postU.hurt.value=Math.max(P.hurt*.8,P.blood*.7);
 /* viewmodel */
 const k=P.wk,rl=P.rl>0?Math.min(1,Math.min(P.rl,P.rt-P.rl)*5):0,g=VM[P.w],ud=g.userData,yvc=clamp(P.yv,-8,8);VM.forEach((m,i)=>m.visible=i==P.w);if(flash.parent!==g){g.add(flash);flash.position.copy(ud.mz)}

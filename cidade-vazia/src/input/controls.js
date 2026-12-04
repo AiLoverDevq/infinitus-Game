@@ -1,6 +1,6 @@
 /* ================= controles ================= */
 const key={};let st=null,lk=null;
-addEventListener('keydown',e=>{key[e.code]=1;if(e.code=='Escape'||e.code=='KeyP'){e.preventDefault();togglePause();return;}if(e.code=='KeyR')reload();if(e.code=='KeyQ')swap();if(e.code=='KeyE'){if(worldLevel==='upper'&&Math.hypot(portalPos.x-P.x,portalPos.z-P.y)<4.8)enterLowerWorld();else if(worldLevel==='upper'&&ven&&Math.hypot(ven.x-P.x,ven.z-P.y)<3.8)openVendorTalk();}if(e.code.startsWith('Digit'))setW(+e.code[5]-1)});
+addEventListener('keydown',e=>{key[e.code]=1;if(e.code=='Space'){e.preventDefault();if(!e.repeat)tryJump();return}if(!e.repeat&&(e.code=='KeyF'||e.code=='KeyV')){tryKick();return}if(!e.repeat&&(e.code=='KeyC'||e.code=='ControlLeft')){trySlide();return}if(e.code=='Escape'||e.code=='KeyP'){e.preventDefault();togglePause();return;}if(e.code=='KeyR')reload();if(e.code=='KeyQ')swap();if(e.code=='KeyE'){if(worldLevel==='upper'&&Math.hypot(portalPos.x-P.x,portalPos.z-P.y)<4.8)enterLowerWorld();else if(worldLevel==='upper'&&ven&&Math.hypot(ven.x-P.x,ven.z-P.y)<3.8)openVendorTalk();}if(e.code.startsWith('Digit'))setW(+e.code[5]-1)});
 addEventListener('keyup',e=>key[e.code]=0);
 function look(dx,dy){P.a+=dx*.0065;P.ly+=dx*.0065;lookP=clamp(lookP-dy*.0035,-.5,.5)}
 const zone=$('zone');
@@ -15,6 +15,7 @@ addEventListener('pointerup',up);addEventListener('pointercancel',up);
 addEventListener('mousemove',e=>{if(document.pointerLockElement==zone)look(e.movementX,e.movementY)});
 function hold(id,on,off){const b=$(id);b.addEventListener('pointerdown',e=>{e.preventDefault();on()});['pointerup','pointercancel','pointerleave'].forEach(t=>b.addEventListener(t,()=>off&&off()))}
 hold('bf',()=>FH=1,()=>FH=0);hold('bf2',()=>FH=1,()=>FH=0);hold('br',reload);hold('bs',swap);
+hold('bj',()=>tryJump());hold('bk',()=>tryKick());hold('bl',()=>trySlide());
 document.addEventListener('contextmenu',e=>e.preventDefault());
 
 function pauseGame(){if(S!=='play'||shopOpen)return;window.pauseAudio();S='paused';FH=0;jx=jy=0;st=lk=null;keyClear();$('stick').style.display='none';$('pauseMenu').style.display='flex';$('pauseBtn').textContent='▶';}
