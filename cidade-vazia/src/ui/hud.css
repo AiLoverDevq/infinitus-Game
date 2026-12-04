@@ -3,7 +3,7 @@
    Layout: topo = status · esquerda = secundários · direita = ações do polegar.
    Ícones SVG de traço (inline no index.html), sem emoji. */
 :root{
- --hud-bg:rgba(10,13,15,.58);
+ --hud-bg:rgba(10,13,15,.82);
  --hud-line:rgba(255,255,255,.20);
  --hud-txt:#f2f4f6;
  --hud-dim:#aeb8bf;
@@ -16,18 +16,18 @@
 /* ---------- topo ---------- */
 #hp{left:calc(14px + var(--safe-l));top:12px;width:min(200px,36vw);height:16px;
  background:var(--hud-bg);border:1px solid var(--hud-line);border-radius:999px;
- box-shadow:0 4px 14px rgba(0,0,0,.45);backdrop-filter:blur(6px)}
+ box-shadow:0 4px 14px rgba(0,0,0,.45);}
 #hp i{background:linear-gradient(90deg,#b91c1c,#ef4444);border-radius:999px}
 #info{top:10px;background:var(--hud-bg);border:1px solid var(--hud-line);
- backdrop-filter:blur(6px);color:var(--hud-txt);font-size:12px;letter-spacing:1.4px}
+ color:var(--hud-txt);font-size:12px;letter-spacing:1.4px}
 #money{right:calc(64px + var(--safe-r));top:10px;background:var(--hud-bg);
- border:1px solid rgba(253,216,77,.35);backdrop-filter:blur(6px);font-size:17px}
+ border:1px solid rgba(253,216,77,.35);font-size:17px}
 #pauseBtn{right:calc(12px + var(--safe-r));top:10px;width:42px;height:36px;
  background:var(--hud-bg);border:1px solid var(--hud-line);border-radius:10px;
- backdrop-filter:blur(6px);font-size:16px;line-height:1}
+ font-size:16px;line-height:1}
 #wep{left:calc(14px + var(--safe-l));bottom:calc(12px + var(--safe-b));
  background:var(--hud-bg);border:1px solid var(--hud-line);border-radius:12px;
- backdrop-filter:blur(6px);font-size:12px}
+ font-size:12px}
 #wep b{font-size:22px}
 #xh{width:5px;height:5px;background:#fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.65);opacity:.9}
 #xh.hit{width:13px;height:13px;margin:-6.5px;background:var(--fire)}
@@ -39,7 +39,7 @@
  width:56px;height:56px;padding:0;margin:0;
  border-radius:16px;border:1px solid var(--hud-line);
  background:var(--hud-bg);color:var(--hud-txt);
- backdrop-filter:blur(6px);box-shadow:0 6px 18px rgba(0,0,0,.45);
+ box-shadow:0 6px 18px rgba(0,0,0,.45);
  font-family:system-ui,sans-serif;font-weight:700;
  touch-action:none;pointer-events:auto;cursor:pointer;
  -webkit-user-select:none;user-select:none;
@@ -99,7 +99,7 @@
  font-size:11px;letter-spacing:.8px;white-space:nowrap;display:none}
 /* escolha de recompensa (1 de 3) */
 #reward{position:fixed;inset:0;z-index:14;display:none;align-items:center;justify-content:center;
- background:rgba(0,0,0,.72);backdrop-filter:blur(4px);padding:16px}
+ background:rgba(0,0,0,.72);padding:16px}
 .rewardPanel{width:min(680px,94vw);text-align:center;background:#14181a;border:1px solid #6b6250;
  border-radius:16px;padding:22px 18px;box-shadow:0 24px 70px #000}
 .rewardPanel h2{margin:0 0 4px;color:#e8d194;letter-spacing:3px;font-size:clamp(22px,5vw,34px)}
