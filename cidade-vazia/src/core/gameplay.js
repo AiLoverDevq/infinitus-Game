@@ -67,4 +67,4 @@ function tickCutscene(dt){
  }
 }
 function overlayCutsceneShade(alpha){$('cutscene').style.backgroundColor='rgba(0,0,0,'+clamp(alpha,0,1)+')'}
-function startRound(){round++;wave=Math.min(3+Math.round(round*1.6),30);banner('RODADA '+round);hud()}
+function startRound(){round++;wave=Math.min(4+Math.round(round*2.3),42);banner('RODADA '+round);hud()}

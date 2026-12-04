@@ -7,9 +7,9 @@ const WP=[
 {n:'RAILGUN',d:'Perfura tudo em linha',price:6500,pel:1,spr:0,dmg:150,rate:.9,mag:4,rel:1.6,kick:2.2,push:6,sh:1.1,fv:.8,kb:3,pierce:1,snd:'rail',mx:24,fs:1.2,pw:9}];
 const UPS=[['dmg','Dano +18%','Mais dano em tudo',150],['hp','Vida +25','Vida máxima',200],['spd','Velocidade +7%','Corra mais',180],['rel','Recarga -15%','Recarrega mais rápido',200],['gold','Ganho $ +20%','Monstros pagam mais',250]];
 const MD=[
-{n:'carniçal',skin:0x7d8a6a,flesh:0x8c2b2b,cloth:0x3a3228,eye:0xfff2a0,hp:24,sp:2.6,r:.4,dm:7,v:25,sc:1,sw:.33,ar:1,hunch:.35,ribs:1,clothes:1},
-{n:'esfolado',skin:0xa23b3b,flesh:0x5a1414,cloth:0x222,eye:0xff3030,hp:12,sp:3.0,r:.34,dm:5,v:20,sc:.95,sw:.28,ar:.8,hunch:.7,ribs:1,clothes:0},
-{n:'bruto',skin:0x5f5470,flesh:0x3a2c46,cloth:0x2a2230,eye:0xff2020,hp:90,sp:2.0,r:.62,dm:16,v:80,sc:1.5,sw:.5,ar:1.5,hunch:.25,ribs:0,clothes:0,horns:1}];
+{n:'carniçal',skin:0x7d8a6a,flesh:0x8c2b2b,cloth:0x3a3228,eye:0xfff2a0,hp:32,sp:2.9,r:.4,dm:9,v:25,sc:1,sw:.33,ar:1,hunch:.35,ribs:1,clothes:1},
+{n:'esfolado',skin:0xa23b3b,flesh:0x5a1414,cloth:0x222,eye:0xff3030,hp:18,sp:3.4,r:.34,dm:7,v:20,sc:.95,sw:.28,ar:.8,hunch:.7,ribs:1,clothes:0},
+{n:'bruto',skin:0x5f5470,flesh:0x3a2c46,cloth:0x2a2230,eye:0xff2020,hp:130,sp:2.3,r:.62,dm:20,v:80,sc:1.5,sw:.5,ar:1.5,hunch:.25,ribs:0,clothes:0,horns:1}];
 const N=312,PER=26,RD=6,BL=20,Q=10,GH=.15,EYE=1.65,ST={x0:156,z0:156};
 const roadC=c=>(c%PER)<RD;
 const gY=(x,z)=>(x<0||z<0||x>=N||z>=N)?0:GH;
@@ -32,5 +32,5 @@ function ray(px,py,rx,ry){rx=rx||1e-9;ry=ry||1e-9;let mx=px|0,my=py|0;const ddx=
 if(rx<0){sx=-1;sdx=(px-mx)*ddx}else{sx=1;sdx=(mx+1-px)*ddx}if(ry<0){sy=-1;sdy=(py-my)*ddy}else{sy=1;sdy=(my+1-py)*ddy}
 let side=0;for(let i=0;i<220;i++){if(sdx<sdy){sdx+=ddx;mx+=sx;side=0}else{sdy+=ddy;my+=sy;side=1}if(mx<0||my<0||mx>=N||my>=N||map[my*N+mx]==1)break}
 return Math.max(side?sdy-ddy:sdx-ddx,.001)}
-function flow(px,py){FD.fill(9999);let h=0,t=0;const s=(py|0)*N+(px|0);FD[s]=0;FQ[t++]=s;while(h<t){const c=FQ[h++],v=FD[c];if(v>=N*N)continue;const x=c%N,y=(c/N)|0;
+function flow(px,py){FD.fill(9999);let h=0,t=0;const s=(py|0)*N+(px|0);FD[s]=0;FQ[t++]=s;while(h<t){const c=FQ[h++],v=FD[c];if(v>=30)continue; /* PERF: monstros usam no máx. 30 células de distância; além disso teleportam */const x=c%N,y=(c/N)|0;
 if(x>0&&!map[c-1]&&FD[c-1]>v+1){FD[c-1]=v+1;FQ[t++]=c-1}if(x<N-1&&!map[c+1]&&FD[c+1]>v+1){FD[c+1]=v+1;FQ[t++]=c+1}if(y>0&&!map[c-N]&&FD[c-N]>v+1){FD[c-N]=v+1;FQ[t++]=c-N}if(y<N-1&&!map[c+N]&&FD[c+N]>v+1){FD[c+N]=v+1;FQ[t++]=c+N}}}
