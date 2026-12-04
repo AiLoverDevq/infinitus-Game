@@ -8,7 +8,7 @@ const P1=m=>{m.onBeforeCompile=SNAP;return m};
 const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(70,1,.18,120);cam.rotation.order='YXZ';scene.add(cam);
 const vS=new THREE.Scene(),vC=new THREE.PerspectiveCamera(52,1,.01,5);
 let rt,RW,RH;const postU={t:{value:null},res:{value:new THREE.Vector2()},hurt:{value:0}};
-function resize(){RH=240;RW=Math.round(RH*innerWidth/innerHeight);R.setSize(innerWidth,innerHeight,false);if(rt)rt.dispose();rt=new THREE.WebGLRenderTarget(RW,RH,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,depthBuffer:true,depthTexture:new THREE.DepthTexture(RW,RH,THREE.UnsignedIntType)});rt.texture.encoding=THREE.sRGBEncoding;postU.t.value=rt.texture;postU.res.value.set(RW,RH);SNAPU.value.set(RW/2,RH/2);cam.aspect=vC.aspect=RW/RH;cam.updateProjectionMatrix();vC.updateProjectionMatrix()}
+function resize(){RH=window.PERF_RH||240;RW=Math.round(RH*innerWidth/innerHeight);R.setSize(innerWidth,innerHeight,false);if(rt)rt.dispose();rt=new THREE.WebGLRenderTarget(RW,RH,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,depthBuffer:true,depthTexture:new THREE.DepthTexture(RW,RH,THREE.UnsignedIntType)});rt.texture.encoding=THREE.sRGBEncoding;postU.t.value=rt.texture;postU.res.value.set(RW,RH);SNAPU.value.set(RW/2,RH/2);cam.aspect=vC.aspect=RW/RH;cam.updateProjectionMatrix();vC.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
 const postS=new THREE.Scene(),postC=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
 postS.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:postU,depthTest:false,depthWrite:false,vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',

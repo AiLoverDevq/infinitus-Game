@@ -1,0 +1,114 @@
+/* ================= HUD & BOTÕES (redesign) =================
+   Carregado por último: vale sobre game.css/upper-world.css.
+   Layout: topo = status · esquerda = secundários · direita = ações do polegar.
+   Ícones SVG de traço (inline no index.html), sem emoji. */
+:root{
+ --hud-bg:rgba(10,13,15,.82);
+ --hud-line:rgba(255,255,255,.20);
+ --hud-txt:#f2f4f6;
+ --hud-dim:#aeb8bf;
+ --fire:#e23b3b;
+ --safe-b:env(safe-area-inset-bottom,0px);
+ --safe-r:env(safe-area-inset-right,0px);
+ --safe-l:env(safe-area-inset-left,0px);
+}
+
+/* ---------- topo ---------- */
+#hp{left:calc(14px + var(--safe-l));top:12px;width:min(200px,36vw);height:16px;
+ background:var(--hud-bg);border:1px solid var(--hud-line);border-radius:999px;
+ box-shadow:0 4px 14px rgba(0,0,0,.45);}
+#hp i{background:linear-gradient(90deg,#b91c1c,#ef4444);border-radius:999px}
+#info{top:10px;background:var(--hud-bg);border:1px solid var(--hud-line);
+ color:var(--hud-txt);font-size:12px;letter-spacing:1.4px}
+#money{right:calc(64px + var(--safe-r));top:10px;background:var(--hud-bg);
+ border:1px solid rgba(253,216,77,.35);font-size:17px}
+#pauseBtn{right:calc(12px + var(--safe-r));top:10px;width:42px;height:36px;
+ background:var(--hud-bg);border:1px solid var(--hud-line);border-radius:10px;
+ font-size:16px;line-height:1}
+#wep{left:calc(14px + var(--safe-l));bottom:calc(12px + var(--safe-b));
+ background:var(--hud-bg);border:1px solid var(--hud-line);border-radius:12px;
+ font-size:12px}
+#wep b{font-size:22px}
+#xh{width:5px;height:5px;background:#fff;box-shadow:0 0 0 1.5px rgba(0,0,0,.65);opacity:.9}
+#xh.hit{width:13px;height:13px;margin:-6.5px;background:var(--fire)}
+
+/* ---------- base de todos os botões de ação ---------- */
+.btn{
+ position:fixed;z-index:6;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+ width:56px;height:56px;padding:0;margin:0;
+ border-radius:16px;border:1px solid var(--hud-line);
+ background:var(--hud-bg);color:var(--hud-txt);
+ box-shadow:0 6px 18px rgba(0,0,0,.45);
+ font-family:system-ui,sans-serif;font-weight:700;
+ touch-action:none;pointer-events:auto;cursor:pointer;
+ -webkit-user-select:none;user-select:none;
+ transition:transform .06s ease,background .12s ease,border-color .12s ease;
+}
+.btn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;
+ stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.btn svg .dot{fill:currentColor;stroke:none}
+.btn span{font-size:7.5px;letter-spacing:.8px;text-transform:uppercase;
+ color:var(--hud-dim);pointer-events:none}
+.btn:active{transform:scale(.92);background:rgba(255,255,255,.16)}
+
+/* ---------- cluster direito (polegar) ---------- */
+/* ATIRAR: ação principal, maior e vermelha */
+#bf{right:calc(16px + var(--safe-r));bottom:calc(16px + var(--safe-b));
+ width:84px;height:84px;border-radius:50%;
+ background:radial-gradient(circle at 35% 32%,#f0564d,#b91f24 68%);
+ border-color:rgba(255,150,140,.55);color:#fff;
+ box-shadow:0 10px 26px rgba(185,28,28,.45),0 6px 18px rgba(0,0,0,.5)}
+#bf svg{width:32px;height:32px}
+#bf span{color:#ffd9d4;font-size:8.5px}
+#bf:active{background:radial-gradient(circle at 35% 32%,#ff6f66,#d1262c 68%)}
+/* RECARGA: à esquerda do ATIRAR */
+#br{right:calc(112px + var(--safe-r));bottom:calc(22px + var(--safe-b))}
+/* TROCAR: acima do ATIRAR */
+#bs{right:calc(24px + var(--safe-r));bottom:calc(112px + var(--safe-b))}
+/* PULAR: acima da RECARGA */
+#bj{right:calc(112px + var(--safe-r));bottom:calc(90px + var(--safe-b));color:#cfe6ff;border-color:rgba(159,208,255,.4)}
+/* RASTEIRA: acima do PULAR — nasce escondida, o parkour.js mostra (display:flex) ao correr */
+#bl{right:calc(112px + var(--safe-r));bottom:calc(158px + var(--safe-b));color:#d6ffc9;border-color:rgba(168,255,159,.4);display:none}
+
+/* ---------- cluster esquerdo ---------- */
+/* CHUTE: acima do painel da arma */
+#bk{left:calc(16px + var(--safe-l));bottom:calc(102px + var(--safe-b));color:#ffd9a8;border-color:rgba(255,179,92,.4)}
+/* FOGO (mão esquerda): ao lado do painel da arma */
+#bf2{left:calc(84px + var(--safe-l));bottom:calc(14px + var(--safe-b));color:#ffb4ac;border-color:rgba(255,120,110,.35)}
+
+/* ---------- botões centrais (contexto) ---------- */
+#be,#portalBtn{border-radius:12px;width:auto;height:auto}
+#be{padding:13px 22px;font-size:15px}
+#portalBtn{padding:13px 22px}
+
+/* telas muito baixas (celular deitado pequeno): cluster mais compacto */
+@media (max-height:380px){
+ .btn{width:48px;height:48px;border-radius:14px}
+ .btn svg{width:20px;height:20px}
+ #bf{width:72px;height:72px}
+ #bs{bottom:calc(98px + var(--safe-b))}
+ #bj{bottom:calc(78px + var(--safe-b))}
+ #bl{bottom:calc(134px + var(--safe-b))}
+ #bk{bottom:calc(88px + var(--safe-b))}
+}
+
+/* objetivo da descida */
+#obj{left:50%;transform:translateX(-50%);top:44px;padding:4px 12px;border-radius:999px;
+ background:rgba(24,19,8,.72);border:1px solid rgba(253,221,68,.35);color:#ffe9a8;
+ font-size:11px;letter-spacing:.8px;white-space:nowrap;display:none}
+/* escolha de recompensa (1 de 3) */
+#reward{position:fixed;inset:0;z-index:14;display:none;align-items:center;justify-content:center;
+ background:rgba(0,0,0,.72);padding:16px}
+.rewardPanel{width:min(680px,94vw);text-align:center;background:#14181a;border:1px solid #6b6250;
+ border-radius:16px;padding:22px 18px;box-shadow:0 24px 70px #000}
+.rewardPanel h2{margin:0 0 4px;color:#e8d194;letter-spacing:3px;font-size:clamp(22px,5vw,34px)}
+.rewardPanel p{margin:0 0 16px;color:#b9c0c4;font-size:13px}
+#rewardCards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.reward-card{display:flex;flex-direction:column;gap:8px;align-items:center;padding:18px 12px;min-height:118px;
+ background:#1d2428;border:1px solid #59645e;border-radius:12px;color:#f0ead8;cursor:pointer;
+ transition:transform .12s,border-color .12s,background .12s}
+.reward-card:hover,.reward-card:active{transform:translateY(-3px);border-color:#e8d194;background:#27313a}
+.reward-card strong{font-size:14px;letter-spacing:1px;color:#ffd968}
+.reward-card span{font-size:12px;line-height:1.45;color:#c6cdd2}
+@media(max-width:560px){#rewardCards{grid-template-columns:1fr}.reward-card{min-height:0}}

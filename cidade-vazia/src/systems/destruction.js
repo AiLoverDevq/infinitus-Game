@@ -1,6 +1,6 @@
 /* props: dano e destruição */
 function hitProp(s,dmg,dir,pt,w){s.hp-=dmg;chunks(pt.x,pt.y,pt.z,3,3,[new THREE.Color(PD[s.k].col),new THREE.Color(0xffcc66)],.07,0);if(s.hp<=0)breakProp(s,dir,w.pw)}
-function breakProp(s,dir,pw){if(s.dead)return;s.dead=1;const g=s.obj,d=PD[s.k];if(!g)return;if(s.cells){const[x,z,w=1,dd=1]=s.cells;mark(x-w/2,z-dd/2,x+w/2,z+dd/2,0)}
+function breakProp(s,dir,pw){if(s.dead)return;s.dead=1;if(typeof missionProgress==='function')missionProgress('break');const g=s.obj,d=PD[s.k];if(!g)return;if(s.cells){const[x,z,w=1,dd=1]=s.cells;mark(x-w/2,z-dd/2,x+w/2,z+dd/2,0)}
 g.updateMatrixWorld(true);const x=s.x,y=gY(x,s.z)+d.cy,z=s.z;
 if(s.k=='glass'){chunks(x,y,z,28,5,[new THREE.Color(0xaaccee),new THREE.Color(0xddeeff)],.12,0);sfx('glass')}
 else{[...g.children].forEach(c=>{scene.attach(c);debris(c,dir,pw*.8+2,.4,0)});chunks(x,y,z,14,6,[new THREE.Color(d.col),new THREE.Color(0x333333)],.15,0);sfx('crash');if(s.k=='vend')for(let i=0;i<3;i++)gain(5+(rnd()*10|0))}

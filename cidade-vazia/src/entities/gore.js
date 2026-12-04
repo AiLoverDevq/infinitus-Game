@@ -61,7 +61,7 @@ function animGore(m,dt){
 }
 /* mira assistida: puxa o tiro suavemente para o monstro mais próximo da mira */
 function aimAssist(tg,ex,ey,ez){
- let best=null,bd=.2;
+ let best=null,bd=.11;
  for(const e of tg){
   const s=e.sp.find(q=>q.k==='torso')||e.sp[0];if(!s)continue;
   const dx=s.x-ex,dz=s.z-ez,hd=Math.hypot(dx,dz);if(hd<1.2||hd>40)continue;
@@ -69,5 +69,5 @@ function aimAssist(tg,ex,ey,ez){
   const dp=Math.atan2(s.y-ey,hd)-lookP;
   if(Math.abs(da)<bd&&Math.abs(dp)<.3){bd=Math.abs(da);best={y:da,p:dp}}
  }
- return best?{y:best.y*.6,p:best.p*.6}:{y:0,p:0};
+ return best?{y:best.y*.4,p:best.p*.4}:{y:0,p:0};
 }

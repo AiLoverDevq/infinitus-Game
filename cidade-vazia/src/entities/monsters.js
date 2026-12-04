@@ -52,9 +52,9 @@ const[uaL,elL]=arm(-1,alL),[uaR,elR]=arm(1,alR);
 const nd={head:{o:head,f:.35,r:.2*hs,cy:.12,m:2.2},uaL:{o:uaL,f:.22,r:.14,cy:-.2*alL,k:['elL'],m:.7},elL:{o:elL,f:.2,r:.12,cy:-.22*alL,m:.7},uaR:{o:uaR,f:.22,r:.14,cy:-.2*alR,k:['elR'],m:.7},elR:{o:elR,f:.2,r:.12,cy:-.22*alR,m:.7},
 thL:{o:thL,f:.28,r:.15,cy:-.25*ll,k:['shL'],m:.7},shL:{o:shL,f:.25,r:.13,cy:-.24*ll,m:.7},thR:{o:thR,f:.28,r:.15,cy:-.25*ll,k:['shR'],m:.7},shR:{o:shR,f:.25,r:.13,cy:-.24*ll,m:.7},torso:{o:chest,r:.32*ts,cy:0,t:1,m:1},hips:{o:hips,r:.26*ts,cy:0,t:1,m:1}};
 g.scale.setScalar(D.sc);return{g,mats,nd,u:{hips,spine,head,jaw,uaL,elL,uaR,elR,thL,shL,thR,shR,hunch:D.hunch,hipY:.98*ll,ll}}}
-function spawnMon(x,y){let t=0;const q=rnd();if(q<Math.min(.2,.035*round))t=2;else if(q<.24+.01*round)t=1;if(round<3&&t==2)t=0;const D=genMonster(t),hp=D.hp*(1+.09*(round-1)),b=mkMon(t,D);scene.add(b.g);
-for(const k in b.nd)if(b.nd[k].f)b.nd[k].hp=b.nd[k].f*hp;mons.push({...b,x,y,t,D,hp,mhp:hp,sp:D.sp,r:D.r,sc:D.sc,dm:D.dm*(1+.04*round),v:D.v,frag:hp<=46,fl:0,cd:.8,kx:0,ky:0,ph:rnd()*9,legs:0,fl2:0,aiT:0,aiDist:0,stuck:0,lunge:0,stag:0,spasm:0});tone('sawtooth',Math.max(50,120/D.sc),40,.5,.1)}
-function MON_PACE(){return Math.min(1.6,.72+.05*(round-1))*(1+.5*((1+.07*UP.spd)*(1+.3*(P.run||0))-1))}
+function spawnMon(x,y){let t=0;const q=rnd();if(q<Math.min(.2,.035*round))t=2;else if(q<.24+.01*round)t=1;if(round<3&&t==2)t=0;const D=genMonster(t),hp=D.hp*(1+.16*(round-1)),b=mkMon(t,D);scene.add(b.g);
+for(const k in b.nd)if(b.nd[k].f)b.nd[k].hp=b.nd[k].f*hp;mons.push({...b,x,y,t,D,hp,mhp:hp,sp:D.sp,r:D.r,sc:D.sc,dm:D.dm*(1+.09*round),v:D.v,frag:hp<=46,fl:0,cd:.8,kx:0,ky:0,ph:rnd()*9,legs:0,fl2:0,aiT:0,aiDist:0,stuck:0,lunge:0,stag:0,spasm:0});tone('sawtooth',Math.max(50,120/D.sc),40,.5,.1)}
+function MON_PACE(){return Math.min(1.95,.88+.065*(round-1))*(1+.5*((1+.07*UP.spd)*(1+.3*(P.run||0))-1))}
 function nearMonsterPoint(minD=6,maxD=14,preferHidden=true,ignore=null,ahead=false){
  let fallback=null,loose=null;
  const fwdX=Math.cos(P.a),fwdZ=Math.sin(P.a);
@@ -91,7 +91,7 @@ o.updateMatrixWorld(true);o.getWorldPosition(_v);const wx=_v.x,wy=_v.y,wz=_v.z;s
 spray(wx,wy,wz,dir.x,.25,dir.z,10+n.r*24,2.2+pw*.2);chunks(wx,wy,wz,2,1.8,[new THREE.Color(0x5b554b),new THREE.Color(0x827b6d),BONE],.08,0);sfx('gib');decal(wx,wz,.25+rnd()*.3,BCOL[rnd()*4|0],1);
 m.legs=(m.nd.thL.gone||m.nd.shL.gone?1:0)+(m.nd.thR.gone||m.nd.shR.gone?1:0);
 if(!m.dying)addStump(m,par,lp,n.r,k,dir);flyTrail(o)}
-function killMon(m,dir,pw){mons.splice(mons.indexOf(m),1);m.dying=1;for(const k in m.nd)if(!m.nd[k].t&&!m.nd[k].gone)detach(m,k,dir,pw*(.6+rnd()*.8));
+function killMon(m,dir,pw){if(typeof missionProgress==='function')missionProgress('hunt');mons.splice(mons.indexOf(m),1);m.dying=1;for(const k in m.nd)if(!m.nd[k].t&&!m.nd[k].gone)detach(m,k,dir,pw*(.6+rnd()*.8));
 const h=m.u.hips;h.updateMatrixWorld(true);h.getWorldPosition(_v);const x=_v.x,y=_v.y,z=_v.z;scene.attach(h);debris(h,dir,pw*.5,.45*m.sc,0);scene.remove(m.g);
 spray(x,y,z,dir.x,.35,dir.z,14,pw*1.05+2.1);for(let i=0;i<3;i++){const ang=i*2.094+rnd()*.5;spray(x,y+.2,z,Math.cos(ang),.25,Math.sin(ang),3,pw+1.8)}
 chunks(x,y+.3,z,4,2.1,[new THREE.Color(0x5b554b),new THREE.Color(0x827b6d),BONE],.10,0);sfx('gib');
