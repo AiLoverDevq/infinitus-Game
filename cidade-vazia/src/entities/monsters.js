@@ -91,7 +91,7 @@ o.updateMatrixWorld(true);o.getWorldPosition(_v);const wx=_v.x,wy=_v.y,wz=_v.z;s
 spray(wx,wy,wz,dir.x,.25,dir.z,10+n.r*24,2.2+pw*.2);chunks(wx,wy,wz,2,1.8,[new THREE.Color(0x5b554b),new THREE.Color(0x827b6d),BONE],.08,0);sfx('gib');decal(wx,wz,.25+rnd()*.3,BCOL[rnd()*4|0],1);
 m.legs=(m.nd.thL.gone||m.nd.shL.gone?1:0)+(m.nd.thR.gone||m.nd.shR.gone?1:0);
 if(!m.dying)addStump(m,par,lp,n.r,k,dir);flyTrail(o)}
-function killMon(m,dir,pw){mons.splice(mons.indexOf(m),1);m.dying=1;for(const k in m.nd)if(!m.nd[k].t&&!m.nd[k].gone)detach(m,k,dir,pw*(.6+rnd()*.8));
+function killMon(m,dir,pw){if(typeof missionProgress==='function')missionProgress('hunt');mons.splice(mons.indexOf(m),1);m.dying=1;for(const k in m.nd)if(!m.nd[k].t&&!m.nd[k].gone)detach(m,k,dir,pw*(.6+rnd()*.8));
 const h=m.u.hips;h.updateMatrixWorld(true);h.getWorldPosition(_v);const x=_v.x,y=_v.y,z=_v.z;scene.attach(h);debris(h,dir,pw*.5,.45*m.sc,0);scene.remove(m.g);
 spray(x,y,z,dir.x,.35,dir.z,14,pw*1.05+2.1);for(let i=0;i<3;i++){const ang=i*2.094+rnd()*.5;spray(x,y+.2,z,Math.cos(ang),.25,Math.sin(ang),3,pw+1.8)}
 chunks(x,y+.3,z,4,2.1,[new THREE.Color(0x5b554b),new THREE.Color(0x827b6d),BONE],.10,0);sfx('gib');

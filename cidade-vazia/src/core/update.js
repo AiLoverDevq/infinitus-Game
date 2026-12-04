@@ -23,7 +23,7 @@ const closing=wave+mons.length<=3,spd=m.sp*(m.legs==0?1:m.legs==1?.52:.3)*(1+(m.
 if(d<m.r+.7&&m.cd<=0&&m.legs<2||d<m.r+.9&&m.cd<=0){hurtP(m.dm);m.cd=.8;m.lunge=0}
 m.ph+=dt*(3.6+spd*1.9);animMon(m);animGore(m,dt);m.g.position.set(m.x,gY(m.x,m.y),m.y);m.g.rotation.y=Math.atan2(dx,dy)}
 for(let i=0;i<mons.length;i++)for(let j=i+1;j<mons.length;j++){const a=mons[i],b=mons[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy),o=a.r+b.r-d;if(o>0&&d>.001){const px=dx/d*o*.5,py=dy/d*o*.5;mv(a,-px,-py,a.r*.8);mv(b,px,py,b.r*.8)}}
-if(wave<=0&&!mons.length&&!next&&!wakeSequenceStarted){const b=60+round*20;gain(b);P.hp=Math.min(P.mhp,P.hp+20);if(round%3===0){beginWakeCutscene()}else{next=3.5;banner('RODADA LIMPA');hud()}}
+if(wave<=0&&!mons.length&&!next&&!wakeSequenceStarted&&S=='play'){const b=60+round*20;gain(b);P.hp=Math.min(P.mhp,P.hp+20);hud();const goWake=round%3===0;openReward(()=>{if(goWake)beginWakeCutscene();else{next=2.2;banner('PREPARE-SE')}})}
 if(next>0){next-=dt;if(next<=0){next=0;startRound()}}}
 propT-=dt;if(propT<=0){propT=.5;if(worldLevel==='lower')actProps();const ins=inStore(P.x,P.y);ambient(ins?1:0);const canFlick=BUILD_MAP.store.flicker!==false;SL.intensity=ins?(canFlick?1.5*flick:1.5):.0;if(ins&&canFlick&&rnd()<.1)flick=.5}flick=Math.min(1,flick+dt*4);
 if(ven&&worldLevel==='upper'){const dv=Math.hypot(ven.x-P.x,ven.z-P.y),u=ven.g.userData;ven.g.position.y=GH+.1+Math.sin(T*1.6)*.05;ven.g.rotation.y=lerp(ven.g.rotation.y,Math.atan2(P.x-ven.x,P.y-ven.z),Math.min(1,dt*3));
@@ -50,6 +50,7 @@ if(portalObj&&worldLevel==='upper'){
  }
  portalObj.userData.ring.rotation.z+=dt*.42;portalObj.userData.ring2.rotation.z-=dt*.68;portalObj.userData.ring3.rotation.z+=dt*.22;portalObj.userData.swirl.rotation.z-=dt*.16;portalObj.userData.glow.intensity=3+Math.sin(T*3)*.65;portalObj.userData.shards.forEach((o,i)=>{o.position.y=o.userData.baseY+Math.sin(T*1.8+i)*.18;o.rotation.x+=dt*(.4+i*.06);o.rotation.y+=dt*(.55+i*.04)});const pd=Math.hypot(portalPos.x-P.x,portalPos.z-P.y);$('portalBtn').style.display=pd<6.2&&!shopOpen&&S==='play'?'block':'none';
 }else $('portalBtn').style.display='none';
+updateMission(dt);
 updDebris(dt);updBleed(dt);updGore(dt);DROP.update(dt);CHUNK.update(dt);
 for(let i=fxs.length-1;i>=0;i--){const f=fxs[i];f.t+=dt;f.m.scale.setScalar(.6+f.t*14);f.m.material.color.setRGB(1,Math.max(0,.6-f.t),0);if(f.t>.45){scene.remove(f.m);fxs.splice(i,1)}}XL.intensity*=ex(-9*dt);
 for(let i=shells.length-1;i>=0;i--){const e=shells[i];e.vy-=7*dt;e.m.position.x+=e.vx*dt;e.m.position.y+=e.vy*dt;e.m.position.z+=e.vz*dt;e.m.rotation.x+=9*dt;e.m.rotation.z+=6*dt;if((e.l-=dt)<=0){vS.remove(e.m);shells.splice(i,1)}}

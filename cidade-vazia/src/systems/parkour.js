@@ -53,7 +53,7 @@ function tryKick(){
  const sliding=P.slideT>0,air=P.pz>0.35;
  P.kickCd=sliding?.3:.42;P.kickT=.22;P.fov=Math.max(P.fov,air?.7:.45);
  sfx('shove');noise(.12,1400,'bandpass',.5,300);
- const f=pkForward(),range=sliding||air?2.7:2.25,dmg=air?60:sliding?55:34;
+ const f=pkForward(),range=sliding||air?2.7:2.25,dmg=(air?60:sliding?55:34)*(1+.35*(typeof PERK!=='undefined'?PERK.kick:0));
  let hitAny=false;
  for(const m of[...mons]){
   const dx=m.x-P.x,dz=m.y-P.y,d=Math.hypot(dx,dz);
@@ -89,7 +89,7 @@ function updateParkour(dt,mx,my){
  /* botão RASTEIRA (mobile): só aparece correndo */
  if(typeof document!=='undefined'){const bl=document.getElementById('bl');if(bl){const show=(sprint||P.mom>.3||P.slideT>0)&&S==='play'&&!shopOpen?'flex':'none';if(bl.style.display!==show)bl.style.display=show}}
  /* ---- velocidade ---- */
- let speed=5.4*(1+.07*UP.spd);
+ let speed=5.4*(1+.07*UP.spd)*(1+.06*(typeof PERK!=='undefined'?PERK.park:0));
  if(sprint)speed*=1.42+.42*P.mom;
  if(!grounded)speed*=1.05;
  if(P.slideT>0){
@@ -109,7 +109,7 @@ function updateParkour(dt,mx,my){
   }
   if(P.slideT>0)for(const m of[...mons]){ /* rasteira derruba quem estiver no caminho */
    if(m.pkSlide===P.slideId)continue;
-   if(Math.hypot(m.x-P.x,m.y-P.y)<1.5+m.r){m.pkSlide=P.slideId;pkHitMonster(m,46,true);P.shake=Math.max(P.shake,.3)}
+   if(Math.hypot(m.x-P.x,m.y-P.y)<1.5+m.r){m.pkSlide=P.slideId;pkHitMonster(m,46*(1+.35*(typeof PERK!=='undefined'?PERK.kick:0)),true);P.shake=Math.max(P.shake,.3)}
   }
  }
  return{mx,my,sprint,speed,grounded};

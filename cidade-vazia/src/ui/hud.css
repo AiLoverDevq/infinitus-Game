@@ -92,3 +92,23 @@
  #bl{bottom:calc(134px + var(--safe-b))}
  #bk{bottom:calc(88px + var(--safe-b))}
 }
+
+/* objetivo da descida */
+#obj{left:50%;transform:translateX(-50%);top:44px;padding:4px 12px;border-radius:999px;
+ background:rgba(24,19,8,.72);border:1px solid rgba(253,221,68,.35);color:#ffe9a8;
+ font-size:11px;letter-spacing:.8px;white-space:nowrap;display:none}
+/* escolha de recompensa (1 de 3) */
+#reward{position:fixed;inset:0;z-index:14;display:none;align-items:center;justify-content:center;
+ background:rgba(0,0,0,.72);backdrop-filter:blur(4px);padding:16px}
+.rewardPanel{width:min(680px,94vw);text-align:center;background:#14181a;border:1px solid #6b6250;
+ border-radius:16px;padding:22px 18px;box-shadow:0 24px 70px #000}
+.rewardPanel h2{margin:0 0 4px;color:#e8d194;letter-spacing:3px;font-size:clamp(22px,5vw,34px)}
+.rewardPanel p{margin:0 0 16px;color:#b9c0c4;font-size:13px}
+#rewardCards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.reward-card{display:flex;flex-direction:column;gap:8px;align-items:center;padding:18px 12px;min-height:118px;
+ background:#1d2428;border:1px solid #59645e;border-radius:12px;color:#f0ead8;cursor:pointer;
+ transition:transform .12s,border-color .12s,background .12s}
+.reward-card:hover,.reward-card:active{transform:translateY(-3px);border-color:#e8d194;background:#27313a}
+.reward-card strong{font-size:14px;letter-spacing:1px;color:#ffd968}
+.reward-card span{font-size:12px;line-height:1.45;color:#c6cdd2}
+@media(max-width:560px){#rewardCards{grid-template-columns:1fr}.reward-card{min-height:0}}

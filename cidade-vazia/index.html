@@ -6,7 +6,8 @@
 <canvas id="c"></canvas><div id="zone"></div><div id="xh"></div><button id="devToggle">DEV</button><button id="buildToggle">BUILD</button>
 <div id="stick"><div id="knob"></div></div>
 <div class="hud" id="hp"><i></i></div><div class="hud" id="info"></div><div class="hud" id="money"></div><div class="hud" id="wep"></div>
-<div id="banner"></div>
+<div id="banner"></div><div class="hud" id="obj"></div>
+<div id="reward"><div class="rewardPanel"><h2>RODADA LIMPA</h2><p>Escolha uma melhoria para continuar:</p><div id="rewardCards"></div></div></div>
 <button id="pauseBtn" aria-label="Pausar jogo">Ⅱ</button>
 <div id="pauseMenu"><div class="pausePanel"><h1>PAUSADO</h1><p>O jogo está pausado.</p><button id="resumeBtn">CONTINUAR</button></div></div>
 <div id="cutscene"><div class="cinema-top"></div><div class="cinema-bottom"></div><div class="cutscene-copy"><div id="cutsceneSpeaker"></div><p id="cutsceneText"></p><span>▼</span></div></div>
@@ -38,6 +39,7 @@
 <script defer src="src/systems/combat.js"></script>
 <script defer src="src/systems/destruction.js"></script>
 <script defer src="src/systems/parkour.js"></script>
+<script defer src="src/systems/progression.js"></script>
 <script defer src="src/core/update.js"></script>
 <script defer src="src/ui/shop.js"></script>
 <script defer src="src/input/controls.js"></script>

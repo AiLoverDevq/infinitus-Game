@@ -6,7 +6,7 @@ function adaptPerf(dt){ /* PERF: FPS baixo → resolução interna desce (240→
  if(avg>.023&&cur>176){window.PERF_RH=cur-32;resize()}
  else if(avg<.0135&&cur<240){window.PERF_RH=cur+32;resize()}
 }
-function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000||0);last=t;if(dt>0)adaptPerf(dt);if(S==='cutscene'){tickCutscene(dt)}else if(S!='title'&&S!='paused'){update(dt)}
+function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000||0);last=t;if(dt>0)adaptPerf(dt);if(S==='cutscene'){tickCutscene(dt)}else if(S!='title'&&S!='paused'&&S!='reward'){update(dt)}
 R.setRenderTarget(rt);R.clear();R.render(scene,cam);if(S!='title'&&S!='cutscene'){R.clearDepth();R.render(vS,vC)}R.setRenderTarget(null);R.clear();R.render(postS,postC)}
 requestAnimationFrame(loop);
 
