@@ -1,0 +1,9 @@
+node_modules/
+.cache/
+.tmp/
+.DS_Store
+*.swp
+*.tmp
+*.log
+builds/*
+!builds/.gitkeep

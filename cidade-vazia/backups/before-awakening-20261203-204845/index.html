@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>CIDADE VAZIA</title>
+<link rel="stylesheet" href="src/ui/game.css">
+</head><body>
+<canvas id="c"></canvas><div id="zone"></div><div id="xh"></div>
+<div id="stick"><div id="knob"></div></div>
+<div class="hud" id="hp"><i></i></div><div class="hud" id="info"></div><div class="hud" id="money"></div><div class="hud" id="wep"></div>
+<div id="banner"></div>
+<button id="pauseBtn" aria-label="Pausar jogo">Ⅱ</button>
+<div id="pauseMenu"><div class="pausePanel"><h1>PAUSADO</h1><p>O jogo está pausado.</p><button id="resumeBtn">CONTINUAR</button></div></div>
+<button class="btn" id="bf">ATIRAR</button><button class="btn" id="bf2">FOGO</button>
+<button class="btn" id="br">RECARR.</button><button class="btn" id="bs">TROCAR</button><button class="btn" id="be">ABRIR LOJA</button>
+<div id="shop"><div class="panel"><h2>ESPAÇO VAZIO</h2><div style="color:#fd4;font-weight:800;font-size:20px" id="sm"></div><div id="items"></div>
+<div class="row"><button id="sc">FECHAR</button></div></div></div>
+<div id="menu"><h1>CIDADE VAZIA</h1><p>Uma cidade inteira. Uma shotgun. Monstros saindo de todo lugar.<br>Tudo que você atira pode se despedaçar. Ache a loja "Espaço Vazio" para comprar armas e melhorias.</p>
+<p style="font-size:13px">Esquerda: mover · Direita: mirar · ATIRAR segura para continuar atirando<br>PC: WASD, mouse, R recarregar, Q trocar, 1-4 armas, E loja</p><button id="go">JOGAR</button></div>
+<div id="rot">Gire o celular<br>para o modo paisagem ↻</div>
+<div id="errorBox" style="display:none;position:fixed;z-index:99;inset:8px;background:#160d0d;color:#fff;border:2px solid #e44;border-radius:12px;padding:16px;overflow:auto;font:14px system-ui;touch-action:pan-y">
+<h2 style="color:#ff7777;margin:0 0 8px">ERRO DO JOGO</h2><p>Copie esta mensagem e envie aqui.</p><pre id="errorText" style="white-space:pre-wrap;overflow-wrap:anywhere;background:#080808;padding:10px;border-radius:8px;user-select:text;-webkit-user-select:text"></pre>
+<button id="copyError" style="padding:13px;margin:4px;background:#f5d66e;border:0;border-radius:8px;font-weight:bold">COPIAR ERRO</button>
+<button onclick="document.getElementById('errorBox').style.display='none'" style="padding:13px;margin:4px;background:#555;color:white;border:0;border-radius:8px">FECHAR</button></div>
+
+<script defer src="src/core/error-handler.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script defer src="src/core/runtime.js"></script>
+<script defer src="src/weapons/weapons.js"></script>
+<script defer src="src/config/game-data.js"></script>
+<script defer src="src/world/city.js"></script>
+<script defer src="src/entities/props.js"></script>
+<script defer src="src/systems/effects.js"></script>
+<script defer src="src/entities/monsters.js"></script>
+<script defer src="src/entities/vendor.js"></script>
+<script defer src="src/core/gameplay.js"></script>
+<script defer src="src/systems/combat.js"></script>
+<script defer src="src/systems/destruction.js"></script>
+<script defer src="src/core/update.js"></script>
+<script defer src="src/ui/shop.js"></script>
+<script defer src="src/input/controls.js"></script>
+<script defer src="src/core/main-loop.js"></script>
+</body></html>
